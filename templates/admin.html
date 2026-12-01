@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | JANASETU{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+
+    <div class="admin-header">
+        <p class="dashboard-eyebrow">JANASETU ADMINISTRATION</p>
+        <h1>Administration Dashboard</h1>
+        <p>Monitor community reports and maintain platform standards.</p>
+    </div>
+
+    <div class="admin-overview">
+        <div class="stat-card">
+            <span>Total Reports</span>
+            <h2>{{ reports|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending Review</span>
+            <h2>
+                {{ reports|selectattr('status', 'equalto', 'Pending')|list|length }}
+            </h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Resolved Reports</span>
+            <h2>
+                {{ reports|selectattr('status', 'equalto', 'Resolved')|list|length }}
+            </h2>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <div class="section-heading">
+            <div>
+                <h2>Community Reports</h2>
+                <p>Review and manage submitted community issues.</p>
+            </div>
+        </div>
+
+        {% if reports %}
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Report</th>
+                        <th>Category</th>
+                        <th>District</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>
+                            <strong>{{ report.title }}</strong>
+                            <small>
+                                Report #{{ report.id }}
+                            </small>
+                        </td>
+
+                        <td>{{ report.category or 'General' }}</td>
+
+                        <td>{{ report.district or 'Not specified' }}</td>
+
+                        <td>
+                            <span class="report-status">
+                                {{ report.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ report.created_at[:10] if report.created_at else '-' }}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('report_detail', report_id=report.id) }}"
+                               class="admin-view-link">
+                                View Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <h3>No reports available</h3>
+            <p>New community reports will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="admin-footer">
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</section>
+{% endblock %}

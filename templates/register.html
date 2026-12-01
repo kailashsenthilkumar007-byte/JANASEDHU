@@ -1,0 +1,276 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | JANASETU{% endblock %}
+
+{% block content %}
+
+<section class="auth-section register-section">
+
+    <div class="auth-container">
+
+        <div class="auth-information">
+
+            <span class="section-label">JOIN THE MOVEMENT</span>
+
+            <h1>Be Part of<br>Something Bigger.</h1>
+
+            <p>
+                Every individual can contribute towards
+                building a better society. Create your
+                JANASETU account and become a part of
+                the community.
+            </p>
+
+            <div class="auth-benefit">
+                <span>✓</span>
+                Raise awareness about local problems
+            </div>
+
+            <div class="auth-benefit">
+                <span>✓</span>
+                Help people in your community
+            </div>
+
+            <div class="auth-benefit">
+                <span>✓</span>
+                Collaborate with organisations
+            </div>
+
+            <div class="auth-decoration">
+                YOUR VOICE. YOUR COMMUNITY. YOUR IMPACT.
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-panel register-panel">
+
+            <div class="auth-form-header">
+
+                <div class="auth-icon">J</div>
+
+                <h2>Create Your Account</h2>
+
+                <p>Fill in the details to get started.</p>
+
+            </div>
+
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+
+                <div class="form-group">
+
+                    <label for="name">Full Name *</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        maxlength="80"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address *</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        maxlength="120"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="district">District *</label>
+
+                    <select
+                        id="district"
+                        name="district"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">Select your district</option>
+
+                        <option>Ariyalur</option>
+                        <option>Chengalpattu</option>
+                        <option>Chennai</option>
+                        <option>Coimbatore</option>
+                        <option>Cuddalore</option>
+                        <option>Dharmapuri</option>
+                        <option>Dindigul</option>
+                        <option>Erode</option>
+                        <option>Kallakurichi</option>
+                        <option>Kancheepuram</option>
+                        <option>Kanniyakumari</option>
+                        <option>Karur</option>
+                        <option>Krishnagiri</option>
+                        <option>Madurai</option>
+                        <option>Mayiladuthurai</option>
+                        <option>Nagapattinam</option>
+                        <option>Namakkal</option>
+                        <option>Nilgiris</option>
+                        <option>Perambalur</option>
+                        <option>Pudukkottai</option>
+                        <option>Ramanathapuram</option>
+                        <option>Ranipet</option>
+                        <option>Salem</option>
+                        <option>Sivaganga</option>
+                        <option>Tenkasi</option>
+                        <option>Thanjavur</option>
+                        <option>Theni</option>
+                        <option>Thoothukudi</option>
+                        <option>Tiruchirappalli</option>
+                        <option>Tirunelveli</option>
+                        <option>Tirupathur</option>
+                        <option>Tiruppur</option>
+                        <option>Tiruvallur</option>
+                        <option>Tiruvannamalai</option>
+                        <option>Tiruvarur</option>
+                        <option>Vellore</option>
+                        <option>Viluppuram</option>
+                        <option>Virudhunagar</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="role">Account Type *</label>
+
+                    <select
+                        id="role"
+                        name="role"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="citizen">Citizen</option>
+                        <option value="student">Student</option>
+                        <option value="volunteer">Volunteer</option>
+                        <option value="organisation">Organisation</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Create Password *</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-toggle="password">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small class="field-help">
+                        Use at least 8 characters.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label class="terms-label">
+
+                        <input type="checkbox" required>
+
+                        <span>
+                            I confirm that the information provided
+                            is accurate and I agree to use JANASETU
+                            responsibly.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary form-submit">
+                    Create My Account →
+                </button>
+
+            </form>
+
+
+            <div class="auth-divider">
+                <span>ALREADY REGISTERED?</span>
+            </div>
+
+
+            <a href="{{ url_for('login') }}"
+               class="btn btn-outline auth-register-btn">
+                Login to Existing Account
+            </a>
+
+
+            <p class="auth-security">
+                JANASETU is an independent community platform,
+                not an official government portal.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll("[data-password-toggle]").forEach(button => {
+    button.addEventListener("click", () => {
+        const input = document.getElementById(
+            button.dataset.passwordToggle
+        );
+
+        const visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+        button.textContent = visible ? "Hide" : "Show";
+    });
+});
+</script>
+{% endblock %}

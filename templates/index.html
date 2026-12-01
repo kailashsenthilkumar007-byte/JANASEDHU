@@ -1,0 +1,526 @@
+
+{% extends "base.html" %}
+
+{% block title %}JANASETU | Tamil Nadu Community Public Service Portal{% endblock %}
+
+{% block content %}
+
+<!-- HERO / WELCOME SECTION -->
+<section class="hero-section">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-label">
+                TAMIL NADU COMMUNITY INITIATIVE
+            </span>
+
+            <h1>
+                Together, We Can<br>
+                <span>Build a Better Society.</span>
+            </h1>
+
+            <p>
+                JANASETU connects citizens, volunteers, students and
+                organisations to identify local challenges, share
+                solutions and create meaningful change across Tamil Nadu.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('create_report') }}"
+                   class="btn btn-primary btn-large">
+                    Report a Community Issue →
+                </a>
+
+                <a href="{{ url_for('about') }}"
+                   class="btn btn-outline btn-large">
+                    Learn More
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span class="hero-note-icon">✓</span>
+                A community-powered initiative for everyone.
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="hero-image-card">
+
+                <div class="hero-image-top">
+                    <span class="live-dot"></span>
+                    COMMUNITY CONNECTED
+                </div>
+
+                <div class="hero-illustration">
+
+                    <div class="illustration-circle circle-one"></div>
+                    <div class="illustration-circle circle-two"></div>
+
+                    <div class="people-symbol">♧</div>
+
+                    <div class="illustration-text">
+                        <h3>People First.</h3>
+                        <p>Solutions Together.</p>
+                    </div>
+
+                </div>
+
+                <div class="hero-image-bottom">
+                    <span>தமிழ்நாடு</span>
+                    <span>Community • Care • Change</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUICK INFORMATION BAR -->
+<section class="quick-info">
+
+    <div class="container quick-info-inner">
+
+        <div class="quick-info-title">
+            <span class="info-icon">ℹ</span>
+            <strong>PUBLIC INFORMATION</strong>
+        </div>
+
+        <div class="quick-info-content">
+            JANASETU welcomes citizens to report community issues
+            and contribute towards local development.
+        </div>
+
+        <a href="{{ url_for('about') }}">
+            Know More →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="section-heading center-heading">
+
+            <span class="section-label">OUR COMMUNITY IMPACT</span>
+
+            <h2>Change Begins With Us</h2>
+
+            <p>
+                Every report, every volunteer and every contribution
+                brings us one step closer to a better society.
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">▤</div>
+                <h3>{{ stats.reports }}</h3>
+                <p>Community Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <h3>{{ stats.resolved }}</h3>
+                <p>Issues Resolved</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">♧</div>
+                <h3>{{ stats.volunteers }}</h3>
+                <p>Registered Volunteers</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◎</div>
+                <h3>{{ stats.members }}</h3>
+                <p>Community Members</p>
+            </div>
+
+        </div>
+
+        <p class="stats-disclaimer">
+            Statistics are based on activities recorded on JANASETU.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CITIZEN SERVICES -->
+<section class="services-section section-white">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">CITIZEN SERVICES</span>
+
+            <h2>How Can We Help You?</h2>
+
+            <p>
+                Choose a service and take the first step towards
+                improving your community.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <a href="{{ url_for('create_report') }}"
+               class="service-card">
+
+                <div class="service-icon service-red">!</div>
+
+                <h3>Report an Issue</h3>
+
+                <p>
+                    Bring attention to roads, sanitation, water,
+                    electricity and other community challenges.
+                </p>
+
+                <span class="service-link">Submit a Report →</span>
+
+            </a>
+
+
+            <a href="{{ url_for('register') }}"
+               class="service-card">
+
+                <div class="service-icon service-green">♧</div>
+
+                <h3>Become a Volunteer</h3>
+
+                <p>
+                    Contribute your time and skills to support
+                    people and meaningful community initiatives.
+                </p>
+
+                <span class="service-link">Join as Volunteer →</span>
+
+            </a>
+
+
+            <a href="{{ url_for('index') }}#community"
+               class="service-card">
+
+                <div class="service-icon service-blue">◎</div>
+
+                <h3>Explore Community</h3>
+
+                <p>
+                    Discover reported issues, community discussions
+                    and opportunities to make a difference.
+                </p>
+
+                <span class="service-link">Explore Reports →</span>
+
+            </a>
+
+
+            <a href="{{ url_for('register') }}"
+               class="service-card">
+
+                <div class="service-icon service-gold">▣</div>
+
+                <h3>Partner With Us</h3>
+
+                <p>
+                    Organisations and institutions can participate
+                    in collaborative community initiatives.
+                </p>
+
+                <span class="service-link">Get Involved →</span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <div class="container">
+
+        <div class="section-heading center-heading">
+
+            <span class="section-label">SIMPLE PROCESS</span>
+
+            <h2>How JANASETU Works</h2>
+
+            <p>
+                From identifying a problem to creating a solution,
+                the process is simple.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <h3>Identify</h3>
+
+                <p>
+                    Find a community problem that needs attention.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <h3>Report</h3>
+
+                <p>
+                    Submit the issue with location and useful details.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <h3>Collaborate</h3>
+
+                <p>
+                    Citizens and volunteers discuss possible solutions.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">04</div>
+
+                <h3>Make an Impact</h3>
+
+                <p>
+                    Track progress and contribute towards resolution.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMUNITY REPORTS -->
+<section class="community-section section-white"
+         id="community">
+
+    <div class="container">
+
+        <div class="community-heading">
+
+            <div class="section-heading">
+
+                <span class="section-label">COMMUNITY VOICES</span>
+
+                <h2>Recent Community Reports</h2>
+
+                <p>
+                    Explore the latest issues shared by community members.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('register') }}"
+               class="btn btn-outline">
+                Join the Community →
+            </a>
+
+        </div>
+
+
+        {% if reports %}
+
+            <div class="report-grid">
+
+                {% for report in reports %}
+
+                    <article class="report-card">
+
+                        {% if report.image %}
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + report.image) }}"
+                                alt="Community report image"
+                            >
+
+                        {% else %}
+
+                            <div class="report-placeholder">
+                                <span>JANASETU</span>
+                                <small>COMMUNITY REPORT</small>
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="report-card-body">
+
+                            <span class="status-badge">
+                                {{ report.status }}
+                            </span>
+
+                            <h3>{{ report.title }}</h3>
+
+                            <div class="report-meta">
+
+                                <span>📍 {{ report.district }}</span>
+
+                                <span>▤ {{ report.category }}</span>
+
+                            </div>
+
+                            <p class="report-description">
+                                {{ report.description[:120] }}
+                                {% if report.description|length > 120 %}...{% endif %}
+                            </p>
+
+                            <div class="report-author">
+                                Reported by {{ report.name }}
+                            </div>
+
+                            <a href="{{ url_for('report_detail', report_id=report.id) }}"
+                               class="service-link">
+                                View Report →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-community">
+
+                <div class="empty-icon">▤</div>
+
+                <h3>No Community Reports Yet</h3>
+
+                <p>
+                    Be the first person to raise a community issue.
+                    Your voice can create a positive change.
+                </p>
+
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-primary">
+                    Join JANASETU →
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <span class="section-label cta-label">
+                YOUR COMMUNITY NEEDS YOU
+            </span>
+
+            <h2>
+                Be the Reason<br>
+                Someone's Problem Gets Solved.
+            </h2>
+
+            <p>
+                Your voice matters. Your contribution matters.
+                Let's build stronger communities together.
+            </p>
+
+        </div>
+
+
+        <div class="cta-actions">
+
+            <a href="{{ url_for('register') }}"
+               class="btn btn-light btn-large">
+                Join JANASETU →
+            </a>
+
+            <a href="{{ url_for('create_report') }}"
+               class="cta-secondary">
+                Report a Community Issue
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="disclaimer-section">
+
+    <div class="container">
+
+        <strong>Important Information</strong>
+
+        <p>
+            JANASETU is an independent community participation platform.
+            It is not an official Government of Tamil Nadu website and
+            is not affiliated with any government department.
+            Submitting a report here does not constitute an official
+            government complaint or guarantee government action.
+            For emergencies, contact the appropriate emergency services.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

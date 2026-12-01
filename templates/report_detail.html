@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Report Details | JANASETU{% endblock %}
+
+{% block content %}
+<section class="report-detail-page">
+
+    <div class="report-detail-header">
+        <p class="dashboard-eyebrow">JANASETU COMMUNITY PORTAL</p>
+        <h1>Community Report Details</h1>
+        <p>Review the reported issue and follow its progress.</p>
+    </div>
+
+    <div class="report-detail-card">
+
+        <div class="report-detail-top">
+            <div>
+                <span class="report-status">
+                    {{ report.status }}
+                </span>
+                <h2>{{ report.title }}</h2>
+            </div>
+        </div>
+
+        <div class="report-information">
+
+            <div class="detail-item">
+                <label>Category</label>
+                <p>{{ report.category or 'Not specified' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>District</label>
+                <p>{{ report.district or 'Not specified' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Location</label>
+                <p>{{ report.location or 'Not specified' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Reported Date</label>
+                <p>{{ report.created_at[:10] if report.created_at else 'Not available' }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Priority</label>
+                <p>{{ report.priority or 'Normal' }}</p>
+            </div>
+
+        </div>
+
+        <div class="report-description">
+            <h3>Problem Description</h3>
+            <p>{{ report.description }}</p>
+        </div>
+
+        {% if report.image %}
+        <div class="report-image">
+            <h3>Supporting Evidence</h3>
+            <img
+                src="{{ url_for('static', filename='uploads/' ~ report.image) }}"
+                alt="Community report evidence">
+        </div>
+        {% endif %}
+
+        <div class="report-detail-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <div class="comments-section">
+
+        <h2>Community Discussion</h2>
+        <p>Share useful information related to this issue.</p>
+
+        {% if comments %}
+            {% for comment in comments %}
+            <div class="comment-card">
+                <strong>{{ comment.name }}</strong>
+                <p>{{ comment.content }}</p>
+                <small>{{ comment.created_at[:16] if comment.created_at else '' }}</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No comments yet. Start a constructive discussion.</p>
+            </div>
+        {% endif %}
+
+        <form method="POST"
+              action="{{ url_for('add_comment', report_id=report.id) }}"
+              class="comment-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="content">Add a Comment</label>
+
+            <textarea
+                id="content"
+                name="content"
+                rows="4"
+                maxlength="2000"
+                placeholder="Write your comment..."
+                required></textarea>
+
+            <button type="submit" class="btn-primary">
+                Post Comment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

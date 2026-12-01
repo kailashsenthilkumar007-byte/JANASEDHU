@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Submit a Community Report | JANASETU{% endblock %}
+
+{% block content %}
+<section class="form-page">
+
+    <div class="form-header">
+        <p class="dashboard-eyebrow">JANASETU COMMUNITY PORTAL</p>
+        <h1>Report a Community Problem</h1>
+        <p>
+            Your report can help bring attention to issues
+            affecting your neighbourhood and community.
+        </p>
+    </div>
+
+    <div class="form-container">
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="report-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="title">Report Title *</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Example: Damaged road near bus stop"
+                    maxlength="150"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Problem Category *</label>
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Road and Transport">Road and Transport</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Waste Management">Waste Management</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Public Safety">Public Safety</option>
+                    <option value="Environment">Environment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="district">District *</label>
+                <input
+                    type="text"
+                    id="district"
+                    name="district"
+                    placeholder="Enter your district"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Problem Location *</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Area, street or nearby landmark"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Describe the Problem *</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="6"
+                    placeholder="Explain the issue, when it started and how it affects the community..."
+                    maxlength="5000"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+                <small>Select urgent only when there is an immediate safety concern.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Supporting Image (Optional)</label>
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/png,image/jpeg,image/webp">
+                <small>Upload a clear photograph related to the reported issue.</small>
+            </div>
+
+            <div class="form-notice">
+                <strong>Before submitting:</strong>
+                <p>
+                    Do not include personal information, private documents
+                    or another person's sensitive details in your report.
+                </p>
+            </div>
+
+            <div class="form-buttons">
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn-primary">
+                    Submit Report
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

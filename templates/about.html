@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | JANASETU{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <p class="dashboard-eyebrow">ABOUT JANASETU</p>
+
+        <h1>Connecting Communities.<br>
+            Creating Solutions.</h1>
+
+        <p>
+            JANASETU is an independent community problem-solving
+            platform that brings people together to identify local
+            challenges, share ideas and work towards meaningful change.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn-primary">
+            Join Our Community
+        </a>
+    </div>
+
+    <!-- Mission -->
+    <div class="about-section">
+        <div class="about-section-content">
+            <p class="dashboard-eyebrow">OUR MISSION</p>
+
+            <h2>Every Community Deserves a Voice</h2>
+
+            <p>
+                Many important local problems remain unnoticed because
+                people lack a common platform to communicate them.
+                JANASETU aims to make community participation easier
+                through digital reporting, collaboration and transparent
+                progress updates.
+            </p>
+        </div>
+    </div>
+
+    <!-- Vision -->
+    <div class="about-section about-highlight">
+        <p class="dashboard-eyebrow">OUR VISION</p>
+
+        <h2>A Connected and Responsible Society</h2>
+
+        <p>
+            We envision a society where citizens, students, volunteers
+            and organisations can contribute their knowledge and effort
+            towards solving common problems.
+        </p>
+    </div>
+
+    <!-- How it works -->
+    <div class="about-section">
+        <p class="dashboard-eyebrow">HOW JANASETU WORKS</p>
+
+        <h2>From Problem to Community Action</h2>
+
+        <div class="about-steps">
+
+            <div class="about-step">
+                <span>01</span>
+                <h3>Identify</h3>
+                <p>
+                    Recognise an issue affecting your neighbourhood
+                    or community.
+                </p>
+            </div>
+
+            <div class="about-step">
+                <span>02</span>
+                <h3>Report</h3>
+                <p>
+                    Submit the issue with its location, description
+                    and supporting evidence.
+                </p>
+            </div>
+
+            <div class="about-step">
+                <span>03</span>
+                <h3>Collaborate</h3>
+                <p>
+                    Share useful information and connect with
+                    community members.
+                </p>
+            </div>
+
+            <div class="about-step">
+                <span>04</span>
+                <h3>Track</h3>
+                <p>
+                    Follow available updates about the report
+                    and its progress.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Who can participate -->
+    <div class="about-section">
+        <p class="dashboard-eyebrow">WHO CAN PARTICIPATE?</p>
+
+        <h2>Built for Everyone</h2>
+
+        <div class="about-steps">
+
+            <div class="about-step">
+                <h3>Citizens</h3>
+                <p>Report local problems and participate in discussions.</p>
+            </div>
+
+            <div class="about-step">
+                <h3>Students</h3>
+                <p>Contribute innovative ideas and community projects.</p>
+            </div>
+
+            <div class="about-step">
+                <h3>Volunteers</h3>
+                <p>Offer support and participate in community activities.</p>
+            </div>
+
+            <div class="about-step">
+                <h3>Organisations</h3>
+                <p>Connect with communities and explore opportunities to contribute.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="about-disclaimer">
+        <h3>Important Platform Disclaimer</h3>
+
+        <p>
+            JANASETU is an independent community platform developed
+            to encourage public participation and collaborative
+            problem-solving. It is not an official government website,
+            government department or government service portal.
+            Submitting a report through JANASETU does not guarantee
+            official government action or resolution.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

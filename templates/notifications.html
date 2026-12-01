@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications | JANASETU{% endblock %}
+
+{% block content %}
+<section class="notifications-page">
+
+    <div class="notifications-header">
+        <p class="dashboard-eyebrow">JANASETU COMMUNITY PORTAL</p>
+        <h1>Notifications</h1>
+        <p>Stay informed about your community reports and activities.</p>
+    </div>
+
+    <div class="notifications-container">
+
+        <div class="notifications-heading">
+            <h2>Recent Updates</h2>
+            <span>{{ notifications|length }} Notifications</span>
+        </div>
+
+        {% if notifications %}
+
+            <div class="notification-list">
+
+                {% for notification in notifications %}
+                <div class="notification-card">
+
+                    <div class="notification-icon">
+                        <span>●</span>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <h3>
+                            {{ notification.title or 'Community Update' }}
+                        </h3>
+
+                        <p>{{ notification.message }}</p>
+
+                        {% if notification.created_at %}
+                        <small>
+                            {{ notification.created_at[:16] }}
+                        </small>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No notifications yet</h3>
+                <p>
+                    When there are updates about your reports
+                    or community activities, they will appear here.
+                </p>
+            </div>
+
+        {% endif %}
+
+        <div class="notifications-footer">
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

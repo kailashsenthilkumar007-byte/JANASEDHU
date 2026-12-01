@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | JANASETU{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+
+    <div class="profile-header">
+        <p class="dashboard-eyebrow">JANASETU COMMUNITY PORTAL</p>
+        <h1>My Profile</h1>
+        <p>View your account information and community participation.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            {{ user.name[0]|upper }}
+        </div>
+
+        <h2>{{ user.name }}</h2>
+        <span class="profile-role">
+            {{ user.role|title }}
+        </span>
+
+        <div class="profile-information">
+
+            <div class="profile-info-item">
+                <label>Full Name</label>
+                <p>{{ user.name }}</p>
+            </div>
+
+            <div class="profile-info-item">
+                <label>Email Address</label>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="profile-info-item">
+                <label>District</label>
+                <p>{{ user.district or 'Not specified' }}</p>
+            </div>
+
+            <div class="profile-info-item">
+                <label>Account Role</label>
+                <p>{{ user.role|title }}</p>
+            </div>
+
+            <div class="profile-info-item">
+                <label>Joined Date</label>
+                <p>
+                    {{ user.created_at[:10] if user.created_at else 'Not available' }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+                Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="btn-primary">
+                Logout
+            </a>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

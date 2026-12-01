@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}JANASETU — Together, We Make Change{% endblock %}</title>
+
+    <meta name="description" content="JANASETU is a community-powered platform connecting citizens, volunteers and organisations to solve real-world problems.">
+
+    <meta name="theme-color" content="#101d2c">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <span class="announcement-dot"></span>
+        <p>One community. Countless possibilities. <strong>Let's make a difference.</strong></p>
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <header class="main-header">
+
+        <div class="navbar container">
+
+            <a href="{{ url_for('index') }}" class="brand">
+
+                <div class="brand-symbol">
+                    <span>J</span>
+                </div>
+
+                <div class="brand-text">
+                    <span class="brand-name">JANASETU</span>
+                    <span class="brand-tagline">Bridging People & Possibilities</span>
+                </div>
+
+            </a>
+
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="{{ url_for('index') }}"
+                   class="nav-link">
+                    Home
+                </a>
+
+                <a href="{{ url_for('index') }}#community"
+                   class="nav-link">
+                    Community
+                </a>
+
+                <a href="{{ url_for('about') }}"
+                   class="nav-link">
+                    About
+                </a>
+
+
+                {% if current_user %}
+
+                    <a href="{{ url_for('dashboard') }}"
+                       class="nav-link">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('notifications') }}"
+                       class="nav-link">
+                        Notifications
+                    </a>
+
+                    {% if current_user.role in ['admin', 'moderator'] %}
+
+                        <a href="{{ url_for('admin') }}"
+                           class="nav-link">
+                            Admin
+                        </a>
+
+                    {% endif %}
+
+                    <div class="nav-user">
+
+                        <div class="user-avatar">
+                            {{ current_user.name[0]|upper }}
+                        </div>
+
+                        <span>{{ current_user.name }}</span>
+
+                    </div>
+
+                    <form action="{{ url_for('logout') }}"
+                          method="POST"
+                          class="logout-form">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token }}">
+
+                        <button type="submit"
+                                class="btn btn-outline btn-small">
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}"
+                       class="nav-link">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('register') }}"
+                       class="btn btn-primary btn-small">
+                        Join Community
+                        <span>→</span>
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+    <section class="flash-container container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message flash-{{ category }}">
+
+                        <span class="flash-icon">
+                            {% if category == 'success' %}
+                                ✓
+                            {% elif category == 'danger' %}
+                                !
+                            {% elif category == 'warning' %}
+                                ⚠
+                            {% else %}
+                                ℹ
+                            {% endif %}
+                        </span>
+
+                        <span>{{ message }}</span>
+
+                        <button class="flash-close"
+                                onclick="this.parentElement.remove()"
+                                aria-label="Close message">
+                            ×
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-top container">
+
+            <div class="footer-brand">
+
+                <a href="{{ url_for('index') }}" class="brand footer-logo">
+
+                    <div class="brand-symbol">
+                        <span>J</span>
+                    </div>
+
+                    <div class="brand-text">
+                        <span class="brand-name">JANASETU</span>
+                        <span class="brand-tagline">Bridging People & Possibilities</span>
+                    </div>
+
+                </a>
+
+                <p class="footer-description">
+                    A platform where people come together to identify
+                    problems, share solutions and create meaningful
+                    change in their communities.
+                </p>
+
+                <div class="footer-location">
+                    <span>◎</span>
+                    Built for communities across Tamil Nadu.
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('index') }}#community">Community</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Get Involved</h4>
+
+                <a href="{{ url_for('register') }}">Join JANASETU</a>
+                <a href="{{ url_for('create_report') }}">Submit a Report</a>
+                <a href="{{ url_for('login') }}">Volunteer</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Your Account</h4>
+
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Create Account</a>
+
+                {% if current_user %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-inner">
+
+                <p>© {{ 2026 }} JANASETU. All rights reserved.</p>
+
+                <p class="footer-message">
+                    Made for people. Powered by community.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    {% block extra_js %}{% endblock %}
+<script
+    src="{{ url_for('static', filename='js/notifications.js') }}"
+    defer>
+</script>
+</body>
+</html>
